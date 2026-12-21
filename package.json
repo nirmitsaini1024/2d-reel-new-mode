@@ -1,0 +1,53 @@
+{
+  "name": "framecraft-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx src/server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env --import tsx src/server/index.ts --production",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "demo:render": "node --import tsx src/server/render-demo.ts",
+    "storage:migrate": "node --env-file-if-exists=.env --import tsx scripts/migrate-storage.ts",
+    "test:cloud": "STUDIO_TEST_CLOUD=1 node --env-file-if-exists=.env --import tsx --test tests/cloud-storage.test.ts tests/multi-studio.test.ts",
+    "prepare": "node scripts/build-motion.mjs",
+    "predev": "node scripts/build-motion.mjs",
+    "prebuild": "node scripts/build-motion.mjs",
+    "prestart": "node scripts/build-motion.mjs"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.33.0",
+    "@elevenlabs/elevenlabs-js": "^2.85.0",
+    "@napi-rs/canvas": "^0.1.100",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/player": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "esbuild": "^0.28.1",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "mongodb": "^6.21.0",
+    "playwright-core": "^1.66.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.550",
+    "three": "0.187.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "^7.2.0",
+    "zod": "4.4.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.9.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.183.0"
+  }
+}

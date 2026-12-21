@@ -1,0 +1,17 @@
+node_modules/
+dist/
+projects/
+*.log
+
+.speech/
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+src/motion/worker-source.ts
+__pycache__/
+*.pyc

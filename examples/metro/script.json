@@ -1,0 +1,33 @@
+{
+  "title": "Metro itni perfect parking kaise karti hai?",
+  "sections": [
+    {
+      "role": "hook",
+      "text": "Metro har baar yahin kaise rukti hai?"
+    },
+    {
+      "role": "intro",
+      "text": "Koi bahar khada hoke bolta hai, “Aane do, aane do… bas!”?"
+    },
+    {
+      "role": "explanation",
+      "text": "Kuch metros mein ye kaam karta hai Automatic Train Operation, yaani ATO."
+    },
+    {
+      "role": "explanation",
+      "text": "Train naapti hai ki woh kitna chali. Track par lage beacons se apni position check karti hai."
+    },
+    {
+      "role": "explanation",
+      "text": "Ab kitni doori bachi hai? Speed kitni hai? ATO baar-baar hisaab lagakar braking adjust karta hai."
+    },
+    {
+      "role": "conclusion",
+      "text": "Train tay range mein ruke, toh platform aur train ke darwaaze saath khul sakte hain."
+    },
+    {
+      "role": "closing",
+      "text": "Matlab “aane do, aane do… bas!” bhi automated hai."
+    }
+  ]
+}

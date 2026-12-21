@@ -1,0 +1,136 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import {createServer} from "vite";
+
+// Run against a private Vite server. No request reaches the studio workers.
+test("Main offers Story after Blender and preserves story inputs across mode switches",
+  {skip:!process.env.STUDIO_TEST_CHROMIUM,timeout:60000},async t=>{
+  const server=await createServer({server:{host:"127.0.0.1",port:0},logLevel:"error",envFile:false});
+  await server.listen();
+  t.after(()=>server.close());
+  const browser=await chromium.launch({executablePath:process.env.STUDIO_TEST_CHROMIUM});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();
+  page.setDefaultTimeout(12000);
+  await page.addInitScript(()=>localStorage.setItem("framecraft-active-profile","bean"));
+  await page.addInitScript(()=>localStorage.setItem("framecraft-main-defaults",JSON.stringify({preferredRenderer:"2d"})));
+  const errors:string[]=[];
+  let submitted:any,preview:any;
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.route("**/api/**",async route=>{
+    const request=route.request(),url=new URL(request.url());
+    if(url.pathname.includes("/bean/"))errors.push(url.pathname);
+    const path=url.pathname.split("/").at(-1);
+    if(path==="projects"&&request.method()==="POST")submitted=request.postDataJSON();
+    if(path==="preview")preview=request.postDataJSON();
+    const json=path==="projects"||path==="drafts"?[]:path==="videos"?{videos:[],accounts:{},enabled:{}}:{workers:true,providers:{}};
+    await route.fulfill(submitted||preview?{status:400,json:{error:"Mock response"}}:{json});
+  });
+  await page.goto(server.resolvedUrls!.local[0]);
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await button("New project").first().click();
+  assert.equal(await page.locator(".profile-picker").count(),0);
+  assert.equal(await page.getByText(/^(Drafts|Save draft|Research topic|Video category|AI provider)$/).count(),0);
+  const duration=page.getByLabel("Target duration (seconds)");
+  const presets=page.getByRole("group",{name:"Duration presets"});
+  assert.deepEqual(await presets.getByRole("button").allTextContents(),["40s","45s","50s","60s"]);
+  for(const seconds of [40,50]){
+    await presets.getByRole("button",{name:seconds+"s"}).click();
+    assert.equal(await duration.inputValue(),String(seconds));
+  }
+  await duration.fill("");
+  assert.equal(await duration.inputValue(),"");
+  await duration.pressSequentially("30");
+  assert.equal(await duration.inputValue(),"30");
+  await duration.press("ArrowUp");
+  assert.equal(await duration.inputValue(),"31");
+  await duration.press("ArrowDown");
+  assert.equal(await duration.inputValue(),"30");
+  await duration.fill("200");
+  await duration.press("ArrowUp");
+  assert.equal(await duration.inputValue(),"200");
+  await duration.press("1");
+  assert.equal(await duration.inputValue(),"200");
+  await duration.fill("201");
+  assert.equal(await duration.inputValue(),"200");
+  assert.equal(await page.getByLabel("Preferred renderer").inputValue(),"auto");
+  const modes=page.getByRole("group",{name:"Generation mode"});
+  assert.deepEqual(await modes.getByRole("button").allTextContents(),["Normal","Motion","Blender","Story"]);
+  await button("Story").click();
+  const narration=page.getByRole("checkbox",{name:/Generate narration with Eleven/});
+  assert.equal(await narration.isChecked(),true);
+  await narration.uncheck();
+  const description=page.getByPlaceholder("Describe the whole story",{exact:false});
+  await description.fill("A fox learns to fly");
+  const reels=page.getByLabel("Number of reels");
+  assert.equal(await reels.inputValue(),"2");
+  assert.deepEqual(await reels.locator("option").allTextContents(),["2","3","4","5","6","7","8","9","10"]);
+  const checkRow=async(labels:string[])=>{
+    const tops=await Promise.all(labels.map(label=>page.getByText(label,{exact:true}).locator("..").locator("input, select").evaluate(el=>el.getBoundingClientRect().top)));
+    assert.ok(Math.max(...tops)-Math.min(...tops)<1,labels.join(", ")+" should be aligned");
+  };
+  await checkRow(["Default duration per reel (seconds)","Frame rate","Aspect ratio"]);
+  const formatLabels=["Resolution","Language","Caption preset"];
+  await checkRow(formatLabels);
+  await page.setViewportSize({width:360,height:800});
+  await checkRow(formatLabels);
+  await page.setViewportSize({width:1280,height:720});
+  await reels.selectOption("3");
+  await button("Blender").click();
+  assert.equal(await description.count(),0);
+  await button("Story").click();
+  assert.equal(await description.inputValue(),"A fox learns to fly");
+  const voice=page.getByPlaceholder("Use server default (.env)");
+  await voice.fill("test-id");
+  await button("Reset to .env").click();
+  assert.equal(await voice.inputValue(),"");
+  await voice.fill("voice1");
+  await button("Add speaker").click();
+  await page.getByPlaceholder("Character name").fill("Fox");
+  await page.getByPlaceholder("Use default voice").fill("voice2");
+  await button("Preview").last().click();
+  await page.getByText("Mock response").first().waitFor();
+  assert.equal(preview.voiceId,"voice2");
+  await button("Create and generate reel 1").click();
+  await page.waitForTimeout(300);
+  assert.equal(submitted?.autoNarrate,false);
+  assert.equal(submitted?.targetDurationSeconds,200);
+  assert.equal(submitted?.provider,"codex");
+  assert.equal(submitted?.videoCategory,"general");
+  assert.equal(submitted?.story.total,3);
+  assert.equal(submitted.motionStyle,"story-scene");
+  assert.deepEqual(submitted.beanVoices,{defaultId:"voice1",speakers:[{name:"Fox",voiceId:"voice2"}]});
+  assert.deepEqual(errors,[]);
+});
+
+test("studio defaults to light, remembers the icon selection and keeps the header in view",
+  {skip:!process.env.STUDIO_TEST_CHROMIUM,timeout:60000},async t=>{
+  const server=await createServer({server:{host:"127.0.0.1",port:0},logLevel:"error",envFile:false});
+  await server.listen();
+  t.after(()=>server.close());
+  const browser=await chromium.launch({executablePath:process.env.STUDIO_TEST_CHROMIUM});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({colorScheme:"dark"});
+  await page.route("**/api/**",async route=>{
+    const path=new URL(route.request().url()).pathname;
+    const json=path.endsWith("/projects")?[]:path.endsWith("/videos")?{videos:[],accounts:{},enabled:{}}:{workers:true,providers:{}};
+    await route.fulfill({json});
+  });
+  await page.goto(server.resolvedUrls!.local[0]);
+  const toggle=page.getByRole("group",{name:"Appearance"});
+  const scheme=()=>page.locator("html").evaluate(root=>getComputedStyle(root).colorScheme);
+  await toggle.waitFor();
+  assert.equal(await scheme(),"light");
+  assert.equal((await toggle.innerText()).trim(),"");
+  await toggle.getByRole("button",{name:"Dark mode"}).press("Enter");
+  assert.equal(await scheme(),"dark");
+  await page.reload();
+  await toggle.waitFor();
+  assert.equal(await scheme(),"dark");
+  assert.equal(await toggle.getByRole("button",{name:"Dark mode"}).getAttribute("aria-pressed"),"true");
+  await page.setViewportSize({width:360,height:760});
+  await toggle.getByRole("button",{name:"Light mode"}).click();
+  assert.equal(await scheme(),"light");
+  assert.ok(await toggle.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+});

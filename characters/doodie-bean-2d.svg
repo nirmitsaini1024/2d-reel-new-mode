@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 650" width="420" height="650" role="img" aria-labelledby="title">
+  <title id="title">Doodie Bean, front view</title>
+  <defs>
+    <radialGradient id="peel" cx="35%" cy="28%" r="79%">
+      <stop stop-color="#ffbd4b"/>
+      <stop offset=".64" stop-color="#ffa12a"/>
+      <stop offset="1" stop-color="#f18417"/>
+    </radialGradient>
+    <linearGradient id="limb" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#ffad38"/>
+      <stop offset="1" stop-color="#eb7b19"/>
+    </linearGradient>
+    <linearGradient id="sprout" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#a3cf51"/>
+      <stop offset=".6" stop-color="#6fac36"/>
+      <stop offset="1" stop-color="#4b8728"/>
+    </linearGradient>
+  </defs>
+
+  <g id="legs" fill="url(#limb)" stroke="#df791d" stroke-width="3">
+    <path id="leg-left" d="M133 491 C128 517 129 547 127 568 C123 575 104 578 102 593 C100 610 123 613 146 611 C167 609 177 602 177 588 L180 511Z"/>
+    <path id="leg-right" d="M285 491 C291 517 290 547 292 568 C297 575 315 578 317 593 C319 610 296 613 273 611 C252 609 242 602 242 588 L239 511Z"/>
+  </g>
+  <g id="arms" fill="url(#limb)" stroke="#df791d" stroke-width="3" stroke-linejoin="round">
+    <path id="arm-left" d="M120 321 C89 326 70 359 61 391 C56 409 44 431 49 449 C52 458 60 460 66 451 C70 462 81 459 85 447 C91 455 102 447 101 435 C100 422 98 419 96 415 C109 390 126 378 138 356Z"/>
+    <path id="arm-right" d="M299 321 C330 326 349 359 358 391 C363 409 375 431 370 449 C367 458 359 460 353 451 C349 462 338 459 334 447 C328 455 317 447 318 435 C319 422 321 419 323 415 C310 390 293 378 281 356Z"/>
+  </g>
+  <g id="leaves" fill="url(#sprout)" stroke="#548e2c" stroke-width="3" stroke-linejoin="round">
+    <path id="leaf-left" d="M210 154 C170 154 132 132 115 103 C102 80 98 53 106 45 C116 35 151 48 176 66 C201 85 214 116 210 154Z"/>
+    <path id="leaf-right" d="M210 154 C205 109 213 78 236 53 C258 29 291 20 304 28 C313 36 305 72 293 95 C276 128 248 148 210 154Z"/>
+    <path d="M209 150 C189 114 159 85 123 63 M212 147 C229 100 256 68 291 45" fill="none" stroke="#4e892a" stroke-width="3" stroke-linecap="round" opacity=".58"/>
+  </g>
+  <g id="body">
+    <path d="M209 144 C278 144 320 196 335 271 C348 333 350 405 328 457 C308 506 267 534 209 534 C150 534 111 506 91 457 C69 404 72 333 85 271 C100 197 141 144 209 144Z" fill="url(#peel)" stroke="#e38623" stroke-width="3"/>
+    <path d="M105 263 C119 208 153 176 189 166" fill="none" stroke="#ffce68" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <g id="face">
+    <g id="eyebrows" fill="none" stroke="#955022" stroke-width="5" stroke-linecap="round">
+      <path id="brow-left" d="M127 250 Q144 231 164 240"/>
+      <path id="brow-right" d="M254 240 Q274 231 291 250"/>
+    </g>
+    <g id="eyes">
+      <g id="eye-left">
+        <ellipse cx="153" cy="291" rx="30" ry="36" fill="#fff3d8" stroke="#cd792b" stroke-width="2"/>
+        <ellipse cx="157" cy="294" rx="20" ry="26" fill="#794624"/>
+        <ellipse cx="158" cy="296" rx="15" ry="22" fill="#37231d"/>
+        <circle cx="165" cy="283" r="7" fill="#fffdf5"/>
+        <circle cx="149" cy="305" r="3" fill="#f9d5a6"/>
+      </g>
+      <g id="eye-right">
+        <ellipse cx="265" cy="291" rx="30" ry="36" fill="#fff3d8" stroke="#cd792b" stroke-width="2"/>
+        <ellipse cx="261" cy="294" rx="20" ry="26" fill="#794624"/>
+        <ellipse cx="260" cy="296" rx="15" ry="22" fill="#37231d"/>
+        <circle cx="267" cy="283" r="7" fill="#fffdf5"/>
+        <circle cx="251" cy="305" r="3" fill="#f9d5a6"/>
+      </g>
+    </g>
+    <g id="cheeks" fill="#ee753c" opacity=".46">
+      <ellipse cx="119" cy="335" rx="17" ry="8"/>
+      <ellipse cx="299" cy="335" rx="17" ry="8"/>
+    </g>
+    <g id="mouth">
+      <path d="M166 332 Q207 353 252 332 Q255 333 254 338 C250 366 234 385 209 385 C184 385 169 366 164 339 Q162 334 166 332Z" fill="#58291e"/>
+      <path d="M168 334 Q209 351 250 334 C242 345 228 353 209 353 C190 353 176 345 168 334Z" fill="#fff2d8"/>
+      <path d="M187 375 Q200 367 211 373 Q221 367 232 375 Q223 384 209 384 Q196 384 187 375Z" fill="#f47b67"/>
+    </g>
+  </g>
+</svg>
