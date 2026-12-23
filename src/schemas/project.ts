@@ -75,6 +75,7 @@ export const configSchema = z.object({
   preferredRenderer: rendererPreference.default("auto"),
   humor:z.number().int().min(1).max(5).default(2),
   provider:z.literal("codex").catch("codex").default("codex"),
+  blenderLead:z.enum(["kabir","pip"]).optional(),
   generationMode:z.enum(["normal","motion","blender"]).default("normal"),
   videoCategory:z.literal("general").catch("general").default("general"),
   motionStyle:z.enum(styles).default("story-scene"),

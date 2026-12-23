@@ -18,6 +18,8 @@ const workerScript=join(blenderRoot,"worker.py");
 const previewScript=join(blenderRoot,"preview_cpu.py");
 export const blenderDir=(id:string)=>join(projectDir(id),"blender");
 const LEAD=JSON.parse(readFileSync(join(blenderRoot,"cast","lead.json"),"utf8")) as {id:string;name:string;description:string;outfit:Record<string,unknown>};
+const PIP={id:"pip",name:"Pip",description:"Golden mango with two green leaves, rosy freckles, a teal scarf and a star pin.",version:1};
+const leadFor=(project:Project)=>project.config.blenderLead==="pip"?PIP:LEAD;
 const frameName=(frame:number)=>`${String(frame).padStart(6,"0")}.png`;
 
 async function executable(path?:string){
@@ -45,7 +47,7 @@ export async function blenderTools(){
 // so caption edits keep the build; timing, staging and canvas changes ask for a rebuild.
 export function blenderFingerprint(project:Project){
   const {width,height,fps,topic,instructions}=project.config;
-  return createHash("sha256").update(JSON.stringify({version:1,width,height,fps,topic,instructions,sourceScript:project.config.sourceScript,lead:LEAD,
+  return createHash("sha256").update(JSON.stringify({version:1,width,height,fps,topic,instructions,sourceScript:project.config.sourceScript,lead:leadFor(project),
     scenes:reflow(project.scenes).map(({id,title,script,visualDescription,objects,animation,camera,startFrame,durationInFrames,assets,background})=>
       ({id,title,script,visualDescription,objects,animation,camera,startFrame,durationInFrames,assets,background})),
   })).digest("hex");
@@ -113,11 +115,12 @@ function runProcess(bin:string,args:string[],options:{cwd:string;signal:AbortSig
 }
 
 async function writeInputs(project:Project,dir:string){
+  const lead=leadFor(project);
   const shots=shotPlan(project);
   const {width,height,fps,name,topic,instructions,language}=project.config;
   await atomicJSON(join(dir,"job.json"),{title:name,topic,instructions,sourceScript:project.config.sourceScript,language,width,height,fps,
     totalFrames:totalFrames(project.scenes),durationSeconds:totalFrames(project.scenes)/fps,engine:"BLENDER_EEVEE_NEXT",
-    lead:{id:LEAD.id,name:LEAD.name,description:LEAD.description,cards:"cast/lead/manifest.json"},
+    lead:{id:lead.id,name:lead.name,description:lead.description,cards:"cast/lead/manifest.json"},
     captionBand:{fromTop:.74,note:"The studio overlays captions here. Keep faces and key action above it."}});
   await atomicJSON(join(dir,"plan.json"),{durationSeconds:totalFrames(project.scenes)/fps,fps,
     refinedScript:project.script?.sections.map(section=>section.text).join("\n\n")??"",scenes:shots});
@@ -138,10 +141,10 @@ export async function buildBlenderScene(project:Project,options:BuildOptions){
     const dir=blenderDir(project.id);
     await mkdir(dir,{recursive:true});
     const shots=await writeInputs(project,dir);
-    // The lead is rendered by the studio, so every build stages the same locked character.
+    const lead=leadFor(project);
     await rm(join(dir,"cast","lead"),{recursive:true,force:true});
-    await exec(process.execPath,[castScript,"lead",join(dir,"cast","lead")],{signal});
-    log(`Rendered the locked lead (${LEAD.name}) into the build workspace.`);
+    await exec(process.execPath,[castScript,lead.id,join(dir,"cast","lead")],{signal});
+    log(`Prepared the locked lead (${lead.name}) into the build workspace.`);
     await writeState(dir,{stage:"Building",event:"Building the Blender scene."});
     const maxRepairs=options.maxRepairs??Math.max(0,Math.min(4,Number(process.env.STUDIO_BLENDER_REPAIRS??2)||0));
     let failure=options.feedback?`Requested change: ${options.feedback}`:"";
@@ -253,6 +256,7 @@ export async function renderBlenderFrames(project:Project,signal:AbortSignal,log
 
 // What the render monitor shows. Reading frame names is cheap; Blender validates PNG data on resume.
 export async function blenderStatus(project:Project){
+  const lead=leadFor(project);
   const dir=blenderDir(project.id);
   const total=totalFrames(project.scenes);
   const state=await readState(dir);
@@ -271,7 +275,7 @@ export async function blenderStatus(project:Project){
   const tools=await blenderTools();
   return {
     tools:{blender:Boolean(tools.blender),version:tools.version,ffmpeg:Boolean(tools.ffmpeg&&tools.ffprobe)},
-    lead:{name:LEAD.name,description:LEAD.description},
+    lead:{name:lead.name,description:lead.description},
     canExportFilm:true,built:Boolean(project.blender),current:blenderBuildCurrent(project),hasScene:await exists("scene.blend")||Boolean(project.blender?.scene),
     active:blenderBusy(project.id),stage:state.stage??(project.blender?"Ready":"Not built"),
     totalFrames:total,completedFrames:frames.length,nextFrame:next,lastFrame:state.lastFrame??frames.at(-1),

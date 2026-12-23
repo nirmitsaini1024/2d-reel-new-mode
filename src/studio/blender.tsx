@@ -244,8 +244,8 @@ export function BlenderStudio({project,run,cancel,busy,readOnly}:{project:Projec
           <button key={item} type="button" aria-pressed={item===views.view} onClick={()=>views.setChosen(item)}>{viewNames[item]}</button>)}</div>
       </section>}
       <section className="blender-panel blender-lead">
-        <img src="/blender/lead-sheet.png" alt={`${status.lead.name} reference poses`}/>
-        <div><strong>Locked lead · {status.lead.name}</strong><small>{status.lead.description} Every Blender reel stages this character; supporting cast uses the same stick style.</small></div>
+        <img src={project.config.blenderLead==="pip"?"/blender/pip-sheet.png":"/blender/lead-sheet.png"} alt={`${status.lead.name} reference poses`}/>
+        <div><strong>Locked lead · {status.lead.name}</strong><small>{status.lead.description}</small></div>
       </section>
     </div>
   </div>;

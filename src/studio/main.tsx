@@ -1140,7 +1140,7 @@ function SettingsForm({config,onSave,disabled,running=false}:{
           const base=draft.story?regularDraft.current??normalSettings.current:draft;
           if(base.generationMode==="normal")normalSettings.current=base;
           const {aspectRatio,width,height,preferredRenderer,visualStyle}=normalSettings.current;
-          setDraft({...base,story:undefined,generationMode:mode,autoNarrate:normalSettings.current.autoNarrate,...(mode==="normal"?
+          setDraft({...base,story:undefined,blenderLead:undefined,generationMode:mode,autoNarrate:normalSettings.current.autoNarrate,...(mode==="normal"?
             {aspectRatio,width,height,preferredRenderer,visualStyle}:
             {aspectRatio:"9:16" as const,width:mode==="blender"?720:1080,height:mode==="blender"?1280:1920,preferredRenderer:"2d" as const,
               visualStyle:mode==="motion"?styleNames[base.motionStyle]:"Blender 3D sets with stick characters"})});
@@ -1148,8 +1148,16 @@ function SettingsForm({config,onSave,disabled,running=false}:{
     </div></div>}
     {draft.generationMode==="blender"&&<section className="blender-mode">
       <strong>Blender 3D reel</strong>
-      <img src="/blender/lead-sheet.png" alt="The locked lead in several poses"/>
-      <small>Detailed Blender 3D sets, cinematic camera moves and one locked stick-character lead in every reel. Supporting characters use the same style.
+      <Field title="Lead character"><select value={draft.blenderLead??"kabir"} onChange={e=>{
+        const pip=e.target.value==="pip";
+        setDraft({...draft,blenderLead:pip?"pip":"kabir",visualStyle:pip?
+          "Playful 3D sets for kids with Pip, a golden mango with green leaves, a teal scarf and a star pin":"Blender 3D sets with stick characters"});
+      }}>
+        <option value="kabir">Kabir · Stick character</option>
+        <option value="pip">Pip · Mango for kids’ reels</option>
+      </select></Field>
+      <img src={draft.blenderLead==="pip"?"/blender/pip-sheet.png":"/blender/lead-sheet.png"} alt="Selected lead in several poses"/>
+      <small>The selected character stays consistent across shots. {config&&"Rebuild scenes after changing the lead. "}
         Vertical 9:16 · uses your research, script, narration, storyboard and captions · needs Blender 4.2 or newer and FFmpeg on the studio host.</small>
     </section>}
     {motion&&!draft.story&&<section>

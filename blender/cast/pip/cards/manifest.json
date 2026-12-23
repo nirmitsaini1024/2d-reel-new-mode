@@ -1,0 +1,1035 @@
+{
+  "id": "pip",
+  "name": "Pip",
+  "outfit": {
+    "fruit": "golden mango",
+    "scarf": "turquoise",
+    "pin": "sun star"
+  },
+  "width": 440,
+  "height": 460,
+  "anchor": {
+    "x": 220,
+    "y": 442
+  },
+  "headTop": 92,
+  "poses": [
+    {
+      "file": "neutral-hang-hang.png",
+      "name": "neutral-hang-hang",
+      "expr": "neutral",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "neutral-hip-point.png",
+      "name": "neutral-hip-point",
+      "expr": "neutral",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "neutral-hang-wave.png",
+      "name": "neutral-hang-wave",
+      "expr": "neutral",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "neutral-up-up.png",
+      "name": "neutral-up-up",
+      "expr": "neutral",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "neutral-chin-hang.png",
+      "name": "neutral-chin-hang",
+      "expr": "neutral",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "neutral-hip-thumb.png",
+      "name": "neutral-hip-thumb",
+      "expr": "neutral",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "neutral-hold-hold.png",
+      "name": "neutral-hold-hold",
+      "expr": "neutral",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "neutral-cross-cross.png",
+      "name": "neutral-cross-cross",
+      "expr": "neutral",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "smile-hang-hang.png",
+      "name": "smile-hang-hang",
+      "expr": "smile",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "smile-hip-point.png",
+      "name": "smile-hip-point",
+      "expr": "smile",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "smile-hang-wave.png",
+      "name": "smile-hang-wave",
+      "expr": "smile",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "smile-up-up.png",
+      "name": "smile-up-up",
+      "expr": "smile",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "smile-chin-hang.png",
+      "name": "smile-chin-hang",
+      "expr": "smile",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "smile-hip-thumb.png",
+      "name": "smile-hip-thumb",
+      "expr": "smile",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "smile-hold-hold.png",
+      "name": "smile-hold-hold",
+      "expr": "smile",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "smile-cross-cross.png",
+      "name": "smile-cross-cross",
+      "expr": "smile",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "grin-hang-hang.png",
+      "name": "grin-hang-hang",
+      "expr": "grin",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "grin-hip-point.png",
+      "name": "grin-hip-point",
+      "expr": "grin",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "grin-hang-wave.png",
+      "name": "grin-hang-wave",
+      "expr": "grin",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "grin-up-up.png",
+      "name": "grin-up-up",
+      "expr": "grin",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "grin-chin-hang.png",
+      "name": "grin-chin-hang",
+      "expr": "grin",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "grin-hip-thumb.png",
+      "name": "grin-hip-thumb",
+      "expr": "grin",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "grin-hold-hold.png",
+      "name": "grin-hold-hold",
+      "expr": "grin",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "grin-cross-cross.png",
+      "name": "grin-cross-cross",
+      "expr": "grin",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "beam-hang-hang.png",
+      "name": "beam-hang-hang",
+      "expr": "beam",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "beam-hip-point.png",
+      "name": "beam-hip-point",
+      "expr": "beam",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "beam-hang-wave.png",
+      "name": "beam-hang-wave",
+      "expr": "beam",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "beam-up-up.png",
+      "name": "beam-up-up",
+      "expr": "beam",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "beam-chin-hang.png",
+      "name": "beam-chin-hang",
+      "expr": "beam",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "beam-hip-thumb.png",
+      "name": "beam-hip-thumb",
+      "expr": "beam",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "beam-hold-hold.png",
+      "name": "beam-hold-hold",
+      "expr": "beam",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "beam-cross-cross.png",
+      "name": "beam-cross-cross",
+      "expr": "beam",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "laugh-hang-hang.png",
+      "name": "laugh-hang-hang",
+      "expr": "laugh",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "laugh-hip-point.png",
+      "name": "laugh-hip-point",
+      "expr": "laugh",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "laugh-hang-wave.png",
+      "name": "laugh-hang-wave",
+      "expr": "laugh",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "laugh-up-up.png",
+      "name": "laugh-up-up",
+      "expr": "laugh",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "laugh-chin-hang.png",
+      "name": "laugh-chin-hang",
+      "expr": "laugh",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "laugh-hip-thumb.png",
+      "name": "laugh-hip-thumb",
+      "expr": "laugh",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "laugh-hold-hold.png",
+      "name": "laugh-hold-hold",
+      "expr": "laugh",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "laugh-cross-cross.png",
+      "name": "laugh-cross-cross",
+      "expr": "laugh",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "shock-hang-hang.png",
+      "name": "shock-hang-hang",
+      "expr": "shock",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "shock-hip-point.png",
+      "name": "shock-hip-point",
+      "expr": "shock",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "shock-hang-wave.png",
+      "name": "shock-hang-wave",
+      "expr": "shock",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "shock-up-up.png",
+      "name": "shock-up-up",
+      "expr": "shock",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "shock-chin-hang.png",
+      "name": "shock-chin-hang",
+      "expr": "shock",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "shock-hip-thumb.png",
+      "name": "shock-hip-thumb",
+      "expr": "shock",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "shock-hold-hold.png",
+      "name": "shock-hold-hold",
+      "expr": "shock",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "shock-cross-cross.png",
+      "name": "shock-cross-cross",
+      "expr": "shock",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "nervous-hang-hang.png",
+      "name": "nervous-hang-hang",
+      "expr": "nervous",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "nervous-hip-point.png",
+      "name": "nervous-hip-point",
+      "expr": "nervous",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "nervous-hang-wave.png",
+      "name": "nervous-hang-wave",
+      "expr": "nervous",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "nervous-up-up.png",
+      "name": "nervous-up-up",
+      "expr": "nervous",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "nervous-chin-hang.png",
+      "name": "nervous-chin-hang",
+      "expr": "nervous",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "nervous-hip-thumb.png",
+      "name": "nervous-hip-thumb",
+      "expr": "nervous",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "nervous-hold-hold.png",
+      "name": "nervous-hold-hold",
+      "expr": "nervous",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "nervous-cross-cross.png",
+      "name": "nervous-cross-cross",
+      "expr": "nervous",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "think-hang-hang.png",
+      "name": "think-hang-hang",
+      "expr": "think",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "think-hip-point.png",
+      "name": "think-hip-point",
+      "expr": "think",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "think-hang-wave.png",
+      "name": "think-hang-wave",
+      "expr": "think",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "think-up-up.png",
+      "name": "think-up-up",
+      "expr": "think",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "think-chin-hang.png",
+      "name": "think-chin-hang",
+      "expr": "think",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "think-hip-thumb.png",
+      "name": "think-hip-thumb",
+      "expr": "think",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "think-hold-hold.png",
+      "name": "think-hold-hold",
+      "expr": "think",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "think-cross-cross.png",
+      "name": "think-cross-cross",
+      "expr": "think",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "angry-hang-hang.png",
+      "name": "angry-hang-hang",
+      "expr": "angry",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "angry-hip-point.png",
+      "name": "angry-hip-point",
+      "expr": "angry",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "angry-hang-wave.png",
+      "name": "angry-hang-wave",
+      "expr": "angry",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "angry-up-up.png",
+      "name": "angry-up-up",
+      "expr": "angry",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "angry-chin-hang.png",
+      "name": "angry-chin-hang",
+      "expr": "angry",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "angry-hip-thumb.png",
+      "name": "angry-hip-thumb",
+      "expr": "angry",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "angry-hold-hold.png",
+      "name": "angry-hold-hold",
+      "expr": "angry",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "angry-cross-cross.png",
+      "name": "angry-cross-cross",
+      "expr": "angry",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "stern-hang-hang.png",
+      "name": "stern-hang-hang",
+      "expr": "stern",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "stern-hip-point.png",
+      "name": "stern-hip-point",
+      "expr": "stern",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "stern-hang-wave.png",
+      "name": "stern-hang-wave",
+      "expr": "stern",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "stern-up-up.png",
+      "name": "stern-up-up",
+      "expr": "stern",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "stern-chin-hang.png",
+      "name": "stern-chin-hang",
+      "expr": "stern",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "stern-hip-thumb.png",
+      "name": "stern-hip-thumb",
+      "expr": "stern",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "stern-hold-hold.png",
+      "name": "stern-hold-hold",
+      "expr": "stern",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "stern-cross-cross.png",
+      "name": "stern-cross-cross",
+      "expr": "stern",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "smirk-hang-hang.png",
+      "name": "smirk-hang-hang",
+      "expr": "smirk",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "smirk-hip-point.png",
+      "name": "smirk-hip-point",
+      "expr": "smirk",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "smirk-hang-wave.png",
+      "name": "smirk-hang-wave",
+      "expr": "smirk",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "smirk-up-up.png",
+      "name": "smirk-up-up",
+      "expr": "smirk",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "smirk-chin-hang.png",
+      "name": "smirk-chin-hang",
+      "expr": "smirk",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "smirk-hip-thumb.png",
+      "name": "smirk-hip-thumb",
+      "expr": "smirk",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "smirk-hold-hold.png",
+      "name": "smirk-hold-hold",
+      "expr": "smirk",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "smirk-cross-cross.png",
+      "name": "smirk-cross-cross",
+      "expr": "smirk",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "bored-hang-hang.png",
+      "name": "bored-hang-hang",
+      "expr": "bored",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "bored-hip-point.png",
+      "name": "bored-hip-point",
+      "expr": "bored",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "bored-hang-wave.png",
+      "name": "bored-hang-wave",
+      "expr": "bored",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "bored-up-up.png",
+      "name": "bored-up-up",
+      "expr": "bored",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "bored-chin-hang.png",
+      "name": "bored-chin-hang",
+      "expr": "bored",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "bored-hip-thumb.png",
+      "name": "bored-hip-thumb",
+      "expr": "bored",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "bored-hold-hold.png",
+      "name": "bored-hold-hold",
+      "expr": "bored",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "bored-cross-cross.png",
+      "name": "bored-cross-cross",
+      "expr": "bored",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "sleepy-hang-hang.png",
+      "name": "sleepy-hang-hang",
+      "expr": "sleepy",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "sleepy-hip-point.png",
+      "name": "sleepy-hip-point",
+      "expr": "sleepy",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "sleepy-hang-wave.png",
+      "name": "sleepy-hang-wave",
+      "expr": "sleepy",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "sleepy-up-up.png",
+      "name": "sleepy-up-up",
+      "expr": "sleepy",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "sleepy-chin-hang.png",
+      "name": "sleepy-chin-hang",
+      "expr": "sleepy",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "sleepy-hip-thumb.png",
+      "name": "sleepy-hip-thumb",
+      "expr": "sleepy",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "sleepy-hold-hold.png",
+      "name": "sleepy-hold-hold",
+      "expr": "sleepy",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "sleepy-cross-cross.png",
+      "name": "sleepy-cross-cross",
+      "expr": "sleepy",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "wink-hang-hang.png",
+      "name": "wink-hang-hang",
+      "expr": "wink",
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "wink-hip-point.png",
+      "name": "wink-hip-point",
+      "expr": "wink",
+      "L": "hip",
+      "R": "point"
+    },
+    {
+      "file": "wink-hang-wave.png",
+      "name": "wink-hang-wave",
+      "expr": "wink",
+      "L": "hang",
+      "R": "wave"
+    },
+    {
+      "file": "wink-up-up.png",
+      "name": "wink-up-up",
+      "expr": "wink",
+      "L": "up",
+      "R": "up"
+    },
+    {
+      "file": "wink-chin-hang.png",
+      "name": "wink-chin-hang",
+      "expr": "wink",
+      "L": "chin",
+      "R": "hang"
+    },
+    {
+      "file": "wink-hip-thumb.png",
+      "name": "wink-hip-thumb",
+      "expr": "wink",
+      "L": "hip",
+      "R": "thumb"
+    },
+    {
+      "file": "wink-hold-hold.png",
+      "name": "wink-hold-hold",
+      "expr": "wink",
+      "L": "hold",
+      "R": "hold"
+    },
+    {
+      "file": "wink-cross-cross.png",
+      "name": "wink-cross-cross",
+      "expr": "wink",
+      "L": "cross",
+      "R": "cross"
+    },
+    {
+      "file": "neutral-blink.png",
+      "name": "neutral-blink",
+      "expr": "neutral",
+      "blink": true
+    },
+    {
+      "file": "neutral-talk.png",
+      "name": "neutral-talk",
+      "expr": "neutral",
+      "talk": 1
+    },
+    {
+      "file": "neutral-talk-small.png",
+      "name": "neutral-talk-small",
+      "expr": "neutral",
+      "talk": 0.3
+    },
+    {
+      "file": "smile-blink.png",
+      "name": "smile-blink",
+      "expr": "smile",
+      "blink": true
+    },
+    {
+      "file": "smile-talk.png",
+      "name": "smile-talk",
+      "expr": "smile",
+      "talk": 1
+    },
+    {
+      "file": "smile-talk-small.png",
+      "name": "smile-talk-small",
+      "expr": "smile",
+      "talk": 0.3
+    },
+    {
+      "file": "grin-blink.png",
+      "name": "grin-blink",
+      "expr": "grin",
+      "blink": true
+    },
+    {
+      "file": "grin-talk.png",
+      "name": "grin-talk",
+      "expr": "grin",
+      "talk": 1
+    },
+    {
+      "file": "grin-talk-small.png",
+      "name": "grin-talk-small",
+      "expr": "grin",
+      "talk": 0.3
+    },
+    {
+      "file": "walk-0.png",
+      "name": "walk-0",
+      "expr": "smile",
+      "walk": 0,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-1.png",
+      "name": "walk-1",
+      "expr": "smile",
+      "walk": 0.125,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-2.png",
+      "name": "walk-2",
+      "expr": "smile",
+      "walk": 0.25,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-3.png",
+      "name": "walk-3",
+      "expr": "smile",
+      "walk": 0.375,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-4.png",
+      "name": "walk-4",
+      "expr": "smile",
+      "walk": 0.5,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-5.png",
+      "name": "walk-5",
+      "expr": "smile",
+      "walk": 0.625,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-6.png",
+      "name": "walk-6",
+      "expr": "smile",
+      "walk": 0.75,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "walk-7.png",
+      "name": "walk-7",
+      "expr": "smile",
+      "walk": 0.875,
+      "L": "hang",
+      "R": "hang"
+    },
+    {
+      "file": "run-0.png",
+      "name": "run-0",
+      "expr": "grin",
+      "walk": 0,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-1.png",
+      "name": "run-1",
+      "expr": "grin",
+      "walk": 0.125,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-2.png",
+      "name": "run-2",
+      "expr": "grin",
+      "walk": 0.25,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-3.png",
+      "name": "run-3",
+      "expr": "grin",
+      "walk": 0.375,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-4.png",
+      "name": "run-4",
+      "expr": "grin",
+      "walk": 0.5,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-5.png",
+      "name": "run-5",
+      "expr": "grin",
+      "walk": 0.625,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-6.png",
+      "name": "run-6",
+      "expr": "grin",
+      "walk": 0.75,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "run-7.png",
+      "name": "run-7",
+      "expr": "grin",
+      "walk": 0.875,
+      "L": "up",
+      "R": "point",
+      "lean": -8
+    },
+    {
+      "file": "sit-neutral.png",
+      "name": "sit-neutral",
+      "expr": "neutral",
+      "pose": "sit"
+    },
+    {
+      "file": "sit-think.png",
+      "name": "sit-think",
+      "expr": "think",
+      "pose": "sit",
+      "L": "chin"
+    },
+    {
+      "name": "read",
+      "file": "read.png",
+      "expr": "smile"
+    },
+    {
+      "name": "jump",
+      "file": "jump.png",
+      "expr": "laugh"
+    },
+    {
+      "name": "gasp",
+      "file": "gasp.png",
+      "expr": "shock"
+    },
+    {
+      "name": "hello",
+      "file": "hello.png",
+      "expr": "grin"
+    },
+    {
+      "name": "dash",
+      "file": "dash.png",
+      "expr": "grin"
+    },
+    {
+      "name": "curious",
+      "file": "curious.png",
+      "expr": "think"
+    }
+  ]
+}

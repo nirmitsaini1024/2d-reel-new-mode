@@ -29,12 +29,15 @@ narration, the storyboard timing, captions, final rendering, encoding and the na
    invent a different protagonist. Pick cards by expression and arm pose to act each line; switch cards on the
    narration beat, use the blink/talk cards for the face layer and the walk/run cycles for movement. Flip the card
    horizontally for the opposite facing.
+   When job.json selects Pip, keep the original mango colors and shading. Pip has extra hello, jump, dash,
+   curious, read and gasp cards. The book is already part of read. Use a floor anchor for the seated poses.
+   Keep the leaves in frame. Use playful, rounded sets and readable staging for young children.
 2. **Supporting characters** use the same locked style. Write `cast/spec.json` as
    `[{"id":"mayor","name":"Mayor","outfit":{...}}]` with outfit fields from rick.js (outfit, top, pants, shoes,
    hat, hatCol, hairStyle, hair, beard, moustache, glasses, kid, ...) and run
    `node CAST_SCRIPT cast cast/spec.json cast/extra` to get pose cards in the same format as the lead.
    Never give a supporting character the lead's outfit.
-3. Only characters are 2D cards. Everything else is real 3D geometry with the ink outline. Faces stay pure white
+3. Only characters are 2D cards. Everything else is real 3D geometry with the ink outline. Human stick faces stay pure white
    and unlit: scene lights and grades never tint the character cards.
 4. Pack every card image into the .blend.
 
